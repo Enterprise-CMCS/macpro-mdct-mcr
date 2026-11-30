@@ -129,11 +129,8 @@ const warningRules: Record<string, WarningRule> = {
       : null;
   },
 
-  PERCENTAGE_OVER_100: (value) => {
-    const num = parseNumber(value);
-    if (num === null) return null;
-    return num > 100 ? "Enter a percentage from 0 through 100." : null;
-  },
+  PERCENTAGE_OVER_100: (value) =>
+    compareNumber(value, 100, ">", "Enter a percentage from 0 through 100."),
 
   NUMBER_OVER_OR_EQUAL_100: (value) =>
     compareNumber(value, 100, ">=", ltssCriticalIncidentsMessage),
