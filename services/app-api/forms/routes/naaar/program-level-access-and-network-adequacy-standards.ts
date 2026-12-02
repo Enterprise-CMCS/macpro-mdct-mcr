@@ -79,7 +79,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-UZK4hxPVnuYGcIgNzYFHCk",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT,
                       nested: true,
@@ -100,7 +100,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-uITThePQiXntwGGViPTD62",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT,
                       nested: true,
@@ -121,7 +121,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-9kBoKCLD1dYizieU5psnJi",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
@@ -142,7 +142,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-qbR8X0YAh8vObedJPx6QTJ",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
@@ -163,7 +163,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-kV7553HIWXekySIFLiMXLW",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT,
                       nested: true,
@@ -184,7 +184,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-nzmRTbJeqBCoAabR4oHrrh",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
@@ -204,7 +204,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-cb4y58UmsRXVITpWL7l9up",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
@@ -224,7 +224,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-tlzAMYfH4I7iIl5pjqAm7R",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
@@ -244,7 +244,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
                 children: [
                   {
                     id: "standard_coreProviderType-WrMpSdivds4c0XfN2RPlRd",
-                    type: ReportFormFieldType.TEXT,
+                    type: ReportFormFieldType.TEXTAREA,
                     validation: {
                       type: ValidationType.TEXT_OPTIONAL,
                       nested: true,
