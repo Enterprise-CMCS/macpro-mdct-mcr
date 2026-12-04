@@ -150,11 +150,9 @@ const sx = {
     fontWeight: "heading_xs",
   },
   providerDescription: {
-    maxHeight: "5rem",
-    maxWidth: "5rem",
+    maxHeight: "20rem",
     overflow: "scroll",
     display: "block",
-    "-webkit-line-clamp": 3,
     "-webkit-box-orient": "vertical",
   },
   deleteButton: {
