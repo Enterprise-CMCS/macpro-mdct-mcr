@@ -51,6 +51,13 @@ export const SortableNaaarStandardsTable = ({
           </Box>
         );
 
+      case "provider":
+        return (
+          <Box sx={sx.providerDescription}>
+            <Text>{value}</Text>
+          </Box>
+        );
+
       case "standardType":
         return <Text sx={sx.bold}>{value}</Text>;
 
@@ -141,6 +148,12 @@ const sx = {
   statusText: {
     fontSize: "heading_xs",
     fontWeight: "heading_xs",
+  },
+  providerDescription: {
+    maxHeight: "20rem",
+    overflow: "scroll",
+    display: "block",
+    "-webkit-box-orient": "vertical",
   },
   deleteButton: {
     marginRight: "-2.5rem",
