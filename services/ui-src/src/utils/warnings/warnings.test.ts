@@ -14,7 +14,7 @@ describe("validateFieldWarning", () => {
     "The reported time between submission of a prior authorization request and the plan’s decision appears longer than expected. Review this response. If it is accurate, no action is needed.";
   const percentageLowMessage =
     "The percentage reported appears unusually low. Review this response. If it is accurate, no action is needed.";
-  const before2020Message =
+  const reportingPeriodBefore2020Message =
     "Dates prior to 2020 are not expected in this field. Review the reporting period date entered. If it is accurate, no action is needed.";
 
   describe("returns no warnings for fields not in fieldWarningMap", () => {
@@ -127,6 +127,8 @@ describe("validateFieldWarning", () => {
 
   describe("DATE_BEFORE_2020", () => {
     const map = { testField: "DATE_BEFORE_2020" };
+    const before2020Message =
+      "Dates prior to 2020 are not expected in this field. Review the date entered. If it is accurate, no action is needed.";
 
     test("returns warning for date before 2020", () => {
       const result = validateFieldWarning({
@@ -181,6 +183,48 @@ describe("validateFieldWarning", () => {
       });
       expect(result).toEqual([]);
     });
+
+    test.each([
+      "program_whenWasTheLastParityAnalysisCoveringThisProgramCompleted",
+      "program_whenWasTheLastParityAnalysisForThisProgramSubmittedToCMS", // pragma: allowlist secret
+      "dateStateWillRemediateThisAreaOfNoncompliance",
+    ])("is applied to %s in the real map", (fieldName) => {
+      const result = validateFieldWarning({ fieldName, value: "01/01/2019" });
+      expect(result).toEqual([before2020Message]);
+    });
+  });
+
+  describe("REPORTING_PERIOD_DATE_BEFORE_2020", () => {
+    const map = { testField: "REPORTING_PERIOD_DATE_BEFORE_2020" };
+
+    test("returns warning for date before 2020", () => {
+      const result = validateFieldWarning({
+        fieldName: "testField",
+        value: "01/01/2019",
+        map,
+      });
+      expect(result).toEqual([reportingPeriodBefore2020Message]);
+    });
+
+    test.each(["01/01/2020", "06/15/2023", null, undefined, "N/A"])(
+      "returns no warnings for %p",
+      (value) => {
+        const result = validateFieldWarning({
+          fieldName: "testField",
+          value,
+          map,
+        });
+        expect(result).toEqual([]);
+      }
+    );
+
+    test.each(["reportingPeriodStartDate", "reportingPeriodEndDate"])(
+      "is applied to %s in the real map",
+      (fieldName) => {
+        const result = validateFieldWarning({ fieldName, value: "01/01/2019" });
+        expect(result).toEqual([reportingPeriodBefore2020Message]);
+      }
+    );
   });
 
   describe("DATE_BEFORE_2023", () => {
@@ -193,7 +237,7 @@ describe("validateFieldWarning", () => {
         map,
       });
       expect(result).toEqual([
-        "Dates prior to 2023 are not expected in this field. Review the reporting period date entered. If it is accurate, no action is needed.",
+        "Dates prior to 2023 are not expected in this field. Review the date entered. If it is accurate, no action is needed.",
       ]);
     });
 
@@ -312,7 +356,9 @@ describe("validateFieldWarning", () => {
         value: "101",
         map,
       });
-      expect(result).toEqual(["Enter a percentage from 0 through 100."]);
+      expect(result).toEqual([
+        "The percentage reported is greater than 100%. Review this response. If it is accurate, no action is needed.",
+      ]);
     });
 
     test("returns no warnings for exactly 100", () => {
@@ -840,7 +886,7 @@ describe("validateFieldWarning", () => {
       } as any,
     });
     const identicalNameMessage =
-      "The parent organization name matches the state or program name. Confirm that the correct parent organization was entered. If the response is accurate, no action is needed.";
+      "The parent organization name matches the state or program name. Confirm that the correct parent organization was entered.";
 
     test("returns warning when value matches state name", () => {
       const result = validateFieldWarning({
@@ -1029,13 +1075,13 @@ describe("validateFieldWarning", () => {
 
       test("shows only the before-2020 message for a 12-month period before 2020", () => {
         expect(checkStart("01/01/2019", "12/31/2019")).toEqual([
-          before2020Message,
+          reportingPeriodBefore2020Message,
         ]);
       });
 
       test("shows both messages, before-2020 first, when both apply", () => {
         expect(checkStart("01/01/2019", "06/01/2019")).toEqual([
-          before2020Message,
+          reportingPeriodBefore2020Message,
           startMessage,
         ]);
       });
@@ -1060,7 +1106,7 @@ describe("validateFieldWarning", () => {
 
       test("shows both messages, before-2020 first, when both apply", () => {
         expect(checkEnd("01/01/2019", "06/01/2019")).toEqual([
-          before2020Message,
+          reportingPeriodBefore2020Message,
           endMessage,
         ]);
       });
