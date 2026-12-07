@@ -120,5 +120,21 @@ const watchLocalEnv = (stage: string) => {
 
 export const runFrontendLocally = async (stage: string) => {
   watchLocalEnv(stage);
+
+  // LocalStack requires sender address to be verified
+  await runCommand(
+    "Verify SES email identity",
+    [
+      "awslocal",
+      "ses",
+      "verify-email-identity",
+      "--email-address",
+      "MDCT_NoReply@mdct.cms.gov",
+      "--region",
+      region,
+    ],
+    "."
+  );
+
   runCommand("ui", ["yarn", "start"], "services/ui-src");
 };

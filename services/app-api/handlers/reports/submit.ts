@@ -35,6 +35,7 @@ import {
   UserRoles,
   NAAARReportMetadata,
 } from "../../utils/types";
+import { sendEmail } from "../../utils/email/email";
 
 export const submitReport = handler(async (event, _context) => {
   const requiredParams = ["id", "reportType", "state"];
@@ -179,6 +180,8 @@ export const submitReport = handler(async (event, _context) => {
   } catch {
     return internalServerError(error.S3_OBJECT_UPDATE_ERROR);
   }
+
+  await sendEmail(submittedReportMetadata);
 
   return ok({
     ...submittedReportMetadata,
