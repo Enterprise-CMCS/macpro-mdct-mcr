@@ -146,8 +146,8 @@ export const fillNaaar = (
   const standardTypeId = "kIrheUXLpOwF7OEypso8Ylhs";
 
   const complianceValue = flags.feb2027Release
-    ? "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)"
-    : "III.C.3a Plan was granted an exception to this standard under 42 C.F.R. § 438.68(d)";
+    ? "III.C.3a Plan was granted an exception to this standard under 42 C.F.R. § 438.68(d)"
+    : "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)";
 
   return {
     metadata: {
