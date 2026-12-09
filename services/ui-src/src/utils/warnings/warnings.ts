@@ -100,11 +100,23 @@ const ltssCriticalIncidentsMessage =
 // D3.VIII.6
 const sanctionAmountMessage =
   "The reported sanction amount appears higher than expected. Review this amount. If it is accurate, no action is needed.";
+// D1.I.2, D1.I.3
+const percentageOver100Message =
+  "The percentage reported is greater than 100%. Review this response. If it is accurate, no action is needed.";
 
 // Warning rule functions — defined once per warning type
 const warningRules: Record<string, WarningRule> = {
   // DATE WARNINGS
   DATE_BEFORE_2020: (value) => {
+    const date = parseDate(value);
+    if (!date) return null;
+    return date < new Date("2020-01-01")
+      ? "Dates prior to 2020 are not expected in this field. Review the date entered. If it is accurate, no action is needed."
+      : null;
+  },
+
+  // A.5a/b and D1.X.9a/b are reporting period dates, so the wording says so
+  REPORTING_PERIOD_DATE_BEFORE_2020: (value) => {
     const date = parseDate(value);
     if (!date) return null;
     return date < new Date("2020-01-01")
@@ -116,7 +128,7 @@ const warningRules: Record<string, WarningRule> = {
     const date = parseDate(value);
     if (!date) return null;
     return date < new Date("2023-01-01")
-      ? "Dates prior to 2023 are not expected in this field. Review the reporting period date entered. If it is accurate, no action is needed."
+      ? "Dates prior to 2023 are not expected in this field. Review the date entered. If it is accurate, no action is needed."
       : null;
   },
 
@@ -130,7 +142,7 @@ const warningRules: Record<string, WarningRule> = {
   },
 
   PERCENTAGE_OVER_100: (value) =>
-    compareNumber(value, 100, ">", "Enter a percentage from 0 through 100."),
+    compareNumber(value, 100, ">", percentageOver100Message),
 
   NUMBER_OVER_OR_EQUAL_100: (value) =>
     compareNumber(value, 100, ">=", ltssCriticalIncidentsMessage),
@@ -188,7 +200,7 @@ const warningRules: Record<string, WarningRule> = {
       (stateName && valueStr === stateName) ||
       (programName && valueStr === programName)
     ) {
-      return "The parent organization name matches the state or program name. Confirm that the correct parent organization was entered. If the response is accurate, no action is needed.";
+      return "The parent organization name matches the state or program name. Confirm that the correct parent organization was entered.";
     }
     return null;
   },
@@ -216,7 +228,7 @@ const warningRules: Record<string, WarningRule> = {
 
   // OVERPAYMENT REPORTING PERIOD WARNINGS
   // D1.X.9a / D1.X.9b: a period that is not 12 months prompts a "double-check" on
-  // each date (the banner covers the pair). Shown alongside DATE_BEFORE_2020 (see the map).
+  // each date (the banner covers the pair). Shown alongside REPORTING_PERIOD_DATE_BEFORE_2020 (see the map).
   DOUBLE_CHECK_START_DATE: (value, context) =>
     isNotTwelveMonthPeriod(
       value,
@@ -254,8 +266,8 @@ const warningRules: Record<string, WarningRule> = {
 // A field can list several warning types; each one that applies is shown, in order.
 const fieldWarningMap: Record<string, string | string[]> = {
   // A - Program Information (program-information/reporting-period.ts)
-  reportingPeriodStartDate: "DATE_BEFORE_2020", // A.5a
-  reportingPeriodEndDate: "DATE_BEFORE_2020", // A.5b
+  reportingPeriodStartDate: "REPORTING_PERIOD_DATE_BEFORE_2020", // A.5a
+  reportingPeriodEndDate: "REPORTING_PERIOD_DATE_BEFORE_2020", // A.5b
 
   // B - State Level Indicators (state-level-indicators/program-characteristics.ts)
   state_statewideMedicaidEnrollment: "DIVISIBLE_BY_1000", // B.I.1
@@ -303,11 +315,11 @@ const fieldWarningMap: Record<string, string | string[]> = {
   plan_smaMfcuAggregateProgramIntegrityReferrals:
     "REFERRALS_ZERO_OR_HIGH_PER_1000", // D1.X.7
   plan_overpaymentReportingToStateStartDate: [
-    "DATE_BEFORE_2020",
+    "REPORTING_PERIOD_DATE_BEFORE_2020",
     "DOUBLE_CHECK_START_DATE",
   ], // D1.X.9a
   plan_overpaymentReportingToStateEndDate: [
-    "DATE_BEFORE_2020",
+    "REPORTING_PERIOD_DATE_BEFORE_2020",
     "DOUBLE_CHECK_END_DATE",
   ], // D1.X.9b
   plan_overpaymentReportingToStateCorrespondingYearPremiumRevenue:
