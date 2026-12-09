@@ -23,7 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run .github/workflows/scan_security-hub-jira-integration.yml \
+          gh workflow run .github/workflows/securitysync.yml \
             --ref production
 
   sync:
