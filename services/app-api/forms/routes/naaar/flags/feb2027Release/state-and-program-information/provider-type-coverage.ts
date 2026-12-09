@@ -13,7 +13,6 @@ export const providerTypeCoverageRoute: FormRoute = {
     intro: {
       formEyebrow: "I. State and program information",
       section: "C. Provider type coverage",
-      info: "If your standards apply to more specific provider types, select the most closely aligned provider type category and utilize the subcategory fields available in Section II. Program-level access and network adequacy standards under “Provider type covered by standard”.",
     },
   },
   form: {
@@ -25,6 +24,23 @@ export const providerTypeCoverageRoute: FormRoute = {
         validation: ValidationType.CHECKBOX,
         props: {
           label: "Select all core provider types covered in the program",
+          hint: [
+            {
+              type: "span",
+              content:
+                "If your standards apply to more specific provider types, select the most closely aligned provider type category and utilize the subcategory fields available in Section II. Program-level access and network adequacy standards under “Provider type covered by standard”.",
+              props: {
+                className: "fake-paragraph-break",
+              },
+            },
+            {
+              type: "span",
+              content: "At least one selection is required.",
+              props: {
+                className: "fake-paragraph-break",
+              },
+            },
+          ],
           choices: [
             {
               id: "UZK4hxPVnuYGcIgNzYFHCk",

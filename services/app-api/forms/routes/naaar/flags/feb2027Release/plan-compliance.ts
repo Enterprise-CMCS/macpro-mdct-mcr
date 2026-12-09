@@ -215,7 +215,7 @@ export const planComplianceRoute: MultiformRoute = {
               {
                 type: "p",
                 content:
-                  "The following is an excerpt from the current regulations in effect at 438.206(b)-(c):",
+                  "The following is an excerpt from the current regulations in effect at 438.206(a)-(c):",
               },
               {
                 type: "p",
@@ -419,7 +419,7 @@ export const planComplianceRoute: MultiformRoute = {
             ],
           },
           heading: "B. Assurance of plan compliance for 438.206",
-          hint: "III.B.1 Indicate whether the state assures that the plan complies with the availability of services standards outlined in 42 C.F.R. § 438.206 the analyses the state conducted for the plan during the reporting period.",
+          hint: "III.B.1 Indicate whether the state assures that the plan complies with the availability of services standards outlined in 42 C.F.R. § 438.206, based on the analyses the state conducted for the plan during the reporting period.",
         },
       },
     ],
@@ -430,7 +430,7 @@ export const planComplianceRoute: MultiformRoute = {
           backButton:
             "Return to {{planName}}: Select non-compliant / exception standards for 42 C.F.R. § 438.68 dashboard",
           intro: {
-            hint: "Report details on this standard by selecting whether the plan was non-compliant with the standard listed above during the reporting period and if an exception was granted. If the plan is fully compliant with this standard, do not complete this section and return to the plan compliance dashboard.",
+            hint: "Report details on this standard by selecting whether the plan was non-compliant with the standard listed above during the reporting period or if an exception was granted. If the plan is fully compliant with this standard, do not complete this section and return to the plan compliance dashboard.",
             info: [
               {
                 type: "p",
@@ -1190,7 +1190,7 @@ export const planComplianceRoute: MultiformRoute = {
                   {
                     id: "qynBP00OCjrE196bwX3n67",
                     label:
-                      "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)",
+                      "III.C.3a Plan was granted an exception to this standard under 42 C.F.R. § 438.68(d)",
                     children: [
                       {
                         id: "planCompliance43868_standard-exceptionsDescription",
@@ -1237,7 +1237,7 @@ export const planComplianceRoute: MultiformRoute = {
               {
                 type: "p",
                 content:
-                  "The following is an excerpt from the current regulations in effect at 438.206(b)-(c):",
+                  "The following is an excerpt from the current regulations in effect at 438.206(a)-(c):",
               },
               {
                 type: "p",
@@ -1447,13 +1447,8 @@ export const planComplianceRoute: MultiformRoute = {
             info: [
               {
                 type: "p",
-                children: [
-                  {
-                    type: "html",
-                    content:
-                      "<strong>Plan non-compliance for 42 C.F.R. § 438.206</strong><br>Report on how this plan is not in compliance with 42 C.F.R. § 438.206. Full details are available above; click on the “+” to view. Select all that apply.",
-                  },
-                ],
+                content:
+                  "<strong>Plan non-compliance for 42 C.F.R. § 438.206</strong><br>Report on how this plan is not in compliance with 42 C.F.R. § 438.206. Full details are available below; click on the “+” to view. Select all that apply.",
               },
             ],
             formEyebrow: "III. Plan compliance data for {{planName}}",

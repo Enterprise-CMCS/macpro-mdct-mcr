@@ -272,6 +272,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "kIrheUXLpOwF7OEypso8Ylhs",
                 label: "Maximum time to travel",
+                hint: "(e.g., 1 provider within 45 minutes)",
                 children: [
                   {
                     id: "standard_standardDescription-kIrheUXLpOwF7OEypso8Ylhs",
@@ -307,6 +308,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "SDrVTHVxFa2YKrlBYjcqavbN",
                 label: "Maximum distance to travel",
+                hint: "(e.g., 1 provider within 30 miles)",
                 children: [
                   {
                     id: "standard_standardDescription-SDrVTHVxFa2YKrlBYjcqavbN",
@@ -343,6 +345,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "fFSst8ncbSukHlX66fqV0udO",
                 label: "Maximum time or distance",
+                hint: "(e.g., 1 provider within 45 minutes or 30 miles)",
                 children: [
                   {
                     id: "standard_standardDescription-fFSst8ncbSukHlX66fqV0udO",
@@ -379,6 +382,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "lG0CeH7LIO5iGxjpaKE8v37C",
                 label: "Appointment wait time",
+                hint: "(e.g., Appointment within 14 calendar days)",
                 children: [
                   {
                     id: "standard_standardDescription-lG0CeH7LIO5iGxjpaKE8v37C",
@@ -414,6 +418,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "vGdzNKCsiudeNeUJZgU5qhdz",
                 label: "Provider to enrollee ratios",
+                hint: "(e.g., 1 provider per 500 enrollees)",
                 children: [
                   {
                     id: "standard_standardDescription-vGdzNKCsiudeNeUJZgU5qhdz",
@@ -449,6 +454,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "hdz3tEHdEBvRIIdgaovgEjaa",
                 label: "Minimum number of network providers",
+                hint: "(e.g., 2 providers per county)",
                 children: [
                   {
                     id: "standard_standardDescription-hdz3tEHdEBvRIIdgaovgEjaa",
@@ -484,6 +490,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "EuccyPRHBiaTVhF1HMHnkUcR",
                 label: "Hours of operation",
+                hint: "(e.g., Open 12 hours per day, 6 days per week)",
                 children: [
                   {
                     id: "standard_standardDescription-EuccyPRHBiaTVhF1HMHnkUcR",
@@ -519,6 +526,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "tcIQ324hNsgHwHteoDgfCh08",
                 label: "Ease of getting a timely appointment",
+                hint: "(e.g., At least 2 same-day appointments available per provider per day)",
                 children: [
                   {
                     id: "standard_standardDescription-tcIQ324hNsgHwHteoDgfCh08",
@@ -554,6 +562,7 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "9eion8H8PNrCP0AeiikpsKbx",
                 label: "Service fulfillment",
+                hint: "(e.g., Service provided within 30 calendar days)",
                 children: [
                   {
                     id: "standard_standardDescription-9eion8H8PNrCP0AeiikpsKbx",
@@ -695,6 +704,10 @@ export const programLevelAccessAndNetworkAdequacyStandardsRoute: DrawerFormRoute
               {
                 id: "eSA8gou1MZodAgsvNu6KoW5M",
                 label: "Urban",
+              },
+              {
+                id: "91uRMQ1OtlkMXHf5FVo7koVF",
+                label: "Suburban",
               },
               {
                 id: "nTsvcnVAkbz1YPXzrJGyuk57",

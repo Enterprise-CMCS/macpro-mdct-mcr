@@ -63,8 +63,11 @@ export const newNaaar = (
 
   const { isNewProgram } = options;
 
+  // To put in program name to help distinguish tests
+  const timestamp = new Date().toISOString();
+
   const planIndex = randomIndex(enums.planTypeIncludedInProgram.length);
-  const generatedProgramName = `${faker.vehicle.manufacturer()} ${faker.vehicle.model()} ${new Date().toISOString()}`;
+  const generatedProgramName = `${faker.vehicle.manufacturer()} ${faker.vehicle.model()} ${timestamp}`;
 
   // Pick an existing program name
   const existingPrograms =
@@ -81,7 +84,7 @@ export const newNaaar = (
    */
   const programName = isNewProgram
     ? generatedProgramName
-    : `${existingProgramName}${new Date().toISOString()}`;
+    : `${existingProgramName} ${timestamp}`;
   const existingProgramNameSelection = isNewProgram
     ? undefined
     : { value: existingProgramName, label: "existingProgramNameSelection" };
@@ -142,9 +145,9 @@ export const fillNaaar = (
   const providerTypeId = "UZK4hxPVnuYGcIgNzYFHCk";
   const standardTypeId = "kIrheUXLpOwF7OEypso8Ylhs";
 
-  if (Object.keys(flags).length > 0) {
-    // Add data mods by flag
-  }
+  const complianceValue = flags.feb2027Release
+    ? "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)"
+    : "III.C.3a Plan was granted an exception to this standard under 42 C.F.R. § 438.68(d)";
 
   return {
     metadata: {
@@ -179,7 +182,7 @@ export const fillNaaar = (
           [`planCompliance43868_standard-${standardId}`]: [
             {
               key: `planCompliance43868_standard-${standardId}-qynBP00OCjrE196bwX3n67`,
-              value: "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)",
+              value: complianceValue,
             },
           ],
           [`planCompliance43868_standard-${standardId}-exceptionsDescription`]:

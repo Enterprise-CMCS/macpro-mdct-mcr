@@ -43,6 +43,7 @@ import {
   FormLayoutElement,
   getFormParams,
   isFieldElement,
+  ReportFormFieldType,
   ReportType,
   State,
 } from "types";
@@ -436,7 +437,11 @@ export const getFormRequiredText = (
     (f) => Boolean(f.props?.disabled) === false
   );
   const hasAllOptionalFields = activeFields.every(isFieldValidationOptional);
-  if (activeFields.length === 0 || hasAllOptionalFields) return;
+  const hasAllCheckboxFields = activeFields.every(
+    (f) => f.type === ReportFormFieldType.CHECKBOX
+  );
+  if (activeFields.length === 0 || hasAllOptionalFields || hasAllCheckboxFields)
+    return;
 
   const hasOptionalFields = activeFields.some(isFieldValidationOptional);
   if (hasOptionalFields) {
