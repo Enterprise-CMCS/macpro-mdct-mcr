@@ -196,6 +196,16 @@ export const programIntegrityRoute: DrawerFormRoute = {
         },
       },
       {
+        id: "plan_overpaymentReportingPeriodLengthWarning",
+        type: ReportFormFieldType.WARNING_BANNER,
+        props: {
+          content:
+            "The overpayment reporting period in D1.X.9a and D1.X.9b does not cover 12 months. Review the start and end dates. If they are accurate, no action is needed.",
+          startDateFieldId: "plan_overpaymentReportingToStateStartDate",
+          endDateFieldId: "plan_overpaymentReportingToStateEndDate",
+        },
+      },
+      {
         id: "plan_overpaymentReportingToStateDollarAmount",
         type: ReportFormFieldType.NUMBER,
         validation: ValidationType.NUMBER_ZERO_OR_GREATER_TWO_DECIMALS_NO_NA,
@@ -209,7 +219,7 @@ export const programIntegrityRoute: DrawerFormRoute = {
       {
         id: "plan_overpaymentReportingToStateCorrespondingYearPremiumRevenue",
         type: ReportFormFieldType.NUMBER,
-        validation: ValidationType.NUMBER,
+        validation: ValidationType.NUMBER_NOT_LESS_THAN_ZERO,
         props: {
           label:
             "D1.X.9d: Plan overpayment reporting to the state: Corresponding premium revenue",
