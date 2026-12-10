@@ -156,9 +156,7 @@ export const nonCompliantLabels = {
 export const nonCompliantValues = new Set(Object.values(nonCompliantLabels));
 
 export const planComplianceStandardKey = "planCompliance43868_standard";
-export const planComplianceStandardExceptionsLabel =
-  "III.C.3a Exceptions granted under 42 C.F.R. § 438.68(d)";
-
+export const planComplianceStandardExceptionsLabel = "III.C.3a";
 export const suppressionText = "Suppressed for data privacy purposes";
 
 // MEASURE INDICATORS
