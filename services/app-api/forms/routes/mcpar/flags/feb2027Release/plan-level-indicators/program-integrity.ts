@@ -233,7 +233,7 @@ export const programIntegrityRoute: DrawerFormRoute = {
         validation: ValidationType.RADIO,
         props: {
           label: "D1.X.10 Changes in beneficiary circumstances",
-          hint: "Select the frequency the plan reports changes in beneficiary circumstances to the state.",
+          hint: "Select the frequency the plan reports changes in beneficiary circumstances to the state in accordance with 42 CFR 438.608(3).",
           choices: [
             {
               id: "D79APWVHmkGzLcmBQrRXOA",

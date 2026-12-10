@@ -69,7 +69,7 @@ export const stateFairHearingsRoute: DrawerFormRoute = {
         props: {
           label:
             "D1.IV.8b State Fair Hearings resulting in a favorable decision for the enrollee",
-          hint: "Enter the total number of State Fair Hearing decisions rendered during the reporting year that were partially or fully favorable to the enrollee.",
+          hint: "Enter the total number of State Fair Hearing decisions rendered during the reporting year that were fully favorable to the enrollee.",
           mask: "comma-separated",
           decimalPlacesToRoundTo: 0,
         },
