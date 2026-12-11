@@ -99,6 +99,18 @@ export const stateFairHearingsRoute: DrawerFormRoute = {
         },
       },
       {
+        id: "plan_stateFairHearingRequestsWithPartiallyFavorableDecision",
+        type: ReportFormFieldType.NUMBER,
+        validation: ValidationType.INTEGER_ZERO_OR_GREATER_NO_NA,
+        props: {
+          label:
+            "D1.IV.8e State Fair Hearings resulting in a partially favorable decision for the enrollee",
+          hint: "Enter the total number of State Fair Hearing decisions rendered during the reporting year that were partially favorable to the enrollee.",
+          mask: "comma-separated",
+          decimalPlacesToRoundTo: 0,
+        },
+      },
+      {
         id: "plan_stateFairHearingRequestsWithExternalMedicalReviewWithFavorableDecision",
         type: ReportFormFieldType.NUMBER,
         validation: ValidationType.NUMBER,
