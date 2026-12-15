@@ -72,14 +72,16 @@
     "yargs": "^17.7.2"
   },
   "resolutions": {
-    "@jest/reporters/glob": "^13.0.0",
-    "@jest/transform/babel-plugin-istanbul": "^8.0.0",
-    "aws-sdk/uuid": "^11.1.1",
-    "babel-jest/babel-plugin-istanbul": "^8.0.0",
+    "@jest/reporters/glob": "^14.0.9",
+    "@jest/transform/babel-plugin-istanbul": "^8.0.2",
+    "aws-cdk-lib/minimatch": "^11.0.8",
+    "babel-jest/babel-plugin-istanbul": "^8.0.2",
     "babel-plugin-istanbul/test-exclude": "^8.0.0",
-    "jest-config/glob": "^13.0.0",
-    "jest-runtime/glob": "^13.0.0",
-    "picomatch": "4.0.4"
+    "jest-config/glob": "^14.0.9",
+    "jest-runtime/glob": "^14.0.9",
+    "picomatch": "^4.0.7",
+    "test-exclude/glob": "^14.0.9",
+    "test-exclude/minimatch": "^11.0.8"
   },
   "packageManager": "yarn@4.12.0"
 }
