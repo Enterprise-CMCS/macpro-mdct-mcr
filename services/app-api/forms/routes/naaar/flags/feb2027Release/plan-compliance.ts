@@ -482,8 +482,8 @@ export const planComplianceRoute: MultiformRoute = {
           fields: [
             {
               id: "planCompliance43868_standard",
-              type: ReportFormFieldType.CHECKBOX,
-              validation: ValidationType.CHECKBOX_ONE_OPTIONAL,
+              type: ReportFormFieldType.RADIO,
+              validation: ValidationType.RADIO,
               props: {
                 label: "The plan does not meet this standard",
                 hint: "Select if plan does not fully comply with this standard based on at least one analysis conducted within the reporting period or if an exception was granted.",
