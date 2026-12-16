@@ -74,6 +74,7 @@
   "resolutions": {
     "@jest/reporters/glob": "^14.0.9",
     "@jest/transform/babel-plugin-istanbul": "^8.0.2",
+    "@launchdarkly/js-server-sdk-common/semver": "^7.8.6",
     "aws-cdk-lib/minimatch": "^11.0.8",
     "babel-jest/babel-plugin-istanbul": "^8.0.2",
     "babel-plugin-istanbul/test-exclude": "^8.0.0",
