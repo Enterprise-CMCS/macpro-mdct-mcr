@@ -35,7 +35,12 @@ export function maskResponseData(
   )
     return "Suppressed";
 
-  const numericValue = Number(fieldResponseData);
+  // Remove commas and leading spaces because validation allows them at input
+  const cleanedString =
+    typeof fieldResponseData === "string"
+      ? fieldResponseData.trim().replaceAll(",", "")
+      : fieldResponseData;
+  const numericValue = Number(cleanedString);
 
   let minimumFractionDigits = 0;
   if (fieldMask === "currency" && !Number.isInteger(numericValue)) {
@@ -45,7 +50,7 @@ export function maskResponseData(
   const maskValue = numericValue.toLocaleString("en", {
     // .toLocaleString rounds to 3 decimal places by default, so we have to set a minimum and maximum
     minimumFractionDigits,
-    maximumFractionDigits: fieldResponseData.length,
+    maximumFractionDigits: cleanedString.length,
   });
 
   switch (fieldMask) {
@@ -57,7 +62,7 @@ export function maskResponseData(
       }
       return "$" + maskValue;
     case "ratio": {
-      let sidesOfRatio = fieldResponseData.split(":");
+      let sidesOfRatio = cleanedString.split(":");
       return (
         maskResponseData(sidesOfRatio[0]) +
         ":" +
@@ -70,7 +75,7 @@ export function maskResponseData(
 }
 
 /**
- * Converts a number-like string to a comma seperated value
+ * Converts a number-like string to a comma separated value
  * @param {String} value
  * @returns {MaskedValue}
  */
