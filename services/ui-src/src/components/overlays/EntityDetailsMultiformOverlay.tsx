@@ -124,8 +124,9 @@ const ChildForm = ({
       const standardCompliance = enteredData[standardKeyPrefix] || [];
       // No checkbox selected
       const isCompliant = standardCompliance.length === 0;
-      const hasExceptions =
-        standardCompliance[0]?.value === planComplianceStandardExceptionsLabel;
+      const hasExceptions = standardCompliance[0]?.value.startsWith(
+        planComplianceStandardExceptionsLabel
+      );
       const updatedData = { ...enteredData };
 
       if (isCompliant) {

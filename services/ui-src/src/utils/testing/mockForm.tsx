@@ -7,6 +7,8 @@ import {
   EntityType,
   OverlayReportPageShape,
   OverlayReportPageVerbiage,
+  ReportFormFieldType,
+  ValidationType,
 } from "types";
 
 export const mockFormField = {
@@ -81,6 +83,19 @@ export const mockDrawerFormField = {
   validation: "text",
   props: {
     label: "mock drawer text field",
+  },
+};
+
+export const mockCheckboxField = {
+  id: "mock-checkbox-field",
+  type: ReportFormFieldType.CHECKBOX,
+  validation: ValidationType.CHECKBOX,
+  props: {
+    label: "mock checkbox field",
+    choices: [
+      { id: "option1uuid", label: "option 1" },
+      { id: "option2uuid", label: "option 2" },
+    ],
   },
 };
 

@@ -328,7 +328,7 @@ describe("Completion schemas", () => {
   test.each([
     ...reject(emptyResponses),
     ...reject(["0", "-1", "abc"]),
-    ...accept(["1", "1,234", "0.5"]),
+    ...accept(["1", "1,234", "0.5", " 1,234,567"]),
   ])(
     "positiveNumberNoNA() $description -> $expected",
     ({ value, expected }) => {

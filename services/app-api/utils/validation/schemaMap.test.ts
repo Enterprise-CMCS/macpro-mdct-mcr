@@ -296,7 +296,11 @@ describe("Schemas", () => {
   });
 
   test("Test positiveNumberNoNA schema", () => {
-    testTextSchema(schemaMap.positiveNumberNoNA(), ["1", "1,234", "0.5"], true);
+    testTextSchema(
+      schemaMap.positiveNumberNoNA(),
+      ["1", "1,234", "0.5", " 1,234,567"],
+      true
+    );
     testTextSchema(schemaMap.positiveNumberNoNA(), [undefined, ""], true);
     testTextSchema(schemaMap.positiveNumberNoNA(), ["0", "-1", "abc"], false);
   });
