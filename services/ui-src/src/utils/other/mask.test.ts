@@ -103,7 +103,7 @@ describe("Test mask types", () => {
 
   test("Check if null passed for mask returns unmasked value", () => {
     for (let testCase of nullTestCases) {
-      expect(applyMask(testCase.test, null).maskedValue).toEqual(
+      expect(applyMask(testCase.test, null).maskedValue).toBe(
         testCase.expected
       );
     }
@@ -111,7 +111,7 @@ describe("Test mask types", () => {
 
   test("Check if currency passed for mask returns unmasked value rounded to 2 places", () => {
     for (let testCase of currencyTestCases) {
-      expect(applyMask(testCase.test, "currency").maskedValue).toEqual(
+      expect(applyMask(testCase.test, "currency").maskedValue).toBe(
         testCase.expected
       );
     }
@@ -119,7 +119,7 @@ describe("Test mask types", () => {
 
   test("Check if currency passed for mask returns unmasked value with specified number of rounding places", () => {
     for (let testCase of currencyTestCasesToInteger) {
-      expect(applyMask(testCase.test, "currency", 0).maskedValue).toEqual(
+      expect(applyMask(testCase.test, "currency", 0).maskedValue).toBe(
         testCase.expected
       );
     }
@@ -132,7 +132,7 @@ describe("Test mask types", () => {
       { test: "12", expected: "12.00" },
     ];
     for (let testCase of percentageTestCases) {
-      expect(applyMask(testCase.test, "percentage", 2).maskedValue).toEqual(
+      expect(applyMask(testCase.test, "percentage", 2).maskedValue).toBe(
         testCase.expected
       );
     }
@@ -148,9 +148,9 @@ describe("Test mask types", () => {
 describe("Test convertToThousandsSeparatedString", () => {
   test("Valid numerical string is correctly masked with thousands separators", () => {
     for (let testCase of thousandsSeparatedMaskAcceptableTestCases) {
-      expect(
-        convertToThousandsSeparatedString(testCase.test).maskedValue
-      ).toEqual(testCase.expected);
+      expect(convertToThousandsSeparatedString(testCase.test).maskedValue).toBe(
+        testCase.expected
+      );
     }
   });
 });
@@ -160,7 +160,7 @@ describe("Test convertToCommaSeparatedRatioString", () => {
     for (let testCase of ratioMaskAcceptableTestCases) {
       expect(
         convertToThousandsSeparatedRatioString(testCase.test).maskedValue
-      ).toEqual(testCase.expected);
+      ).toBe(testCase.expected);
     }
   });
 });
@@ -168,7 +168,7 @@ describe("Test convertToCommaSeparatedRatioString", () => {
 describe("Test maskResponseData", () => {
   test("Don't mask suppressionText", () => {
     const result = maskResponseData(suppressionText, "percentage");
-    expect(result).toEqual(suppressionText);
+    expect(result).toBe(suppressionText);
   });
 
   test("Renders 'Suppressed' for any casing of suppressed instead of NaN", () => {
@@ -179,31 +179,41 @@ describe("Test maskResponseData", () => {
 
   test("Percentage mask works correctly", () => {
     const result = maskResponseData("12", "percentage");
-    expect(result).toEqual("12%");
+    expect(result).toBe("12%");
   });
 
   test("Currency mask works correctly on positive number", () => {
     const result = maskResponseData("12", "currency");
-    expect(result).toEqual("$12");
+    expect(result).toBe("$12");
   });
 
   test("Currency mask works correctly on negative number", () => {
     const result = maskResponseData("-12", "currency");
-    expect(result).toEqual("-$12");
+    expect(result).toBe("-$12");
   });
 
   test("Standard field is not masked", () => {
     const result = maskResponseData("12", "mock");
-    expect(result).toEqual("12");
+    expect(result).toBe("12");
   });
 
   test("Data not available doesn't get masked", () => {
     const result = maskResponseData("Data not available", "percentage");
-    expect(result).toEqual("Data not available");
+    expect(result).toBe("Data not available");
   });
 
   test("Ratio gets masked appropriately", () => {
     const result = maskResponseData("1234:25", "ratio");
-    expect(result).toEqual("1,234:25");
+    expect(result).toBe("1,234:25");
+  });
+
+  test("Comma-separated less than 1,000 returns original value", () => {
+    const result = maskResponseData("123", "comma-separated");
+    expect(result).toBe("123");
+  });
+
+  test("Comma-separated leading spaces are trimmed", () => {
+    const result = maskResponseData(" 1,234,567", "comma-separated");
+    expect(result).toBe("1,234,567");
   });
 });
