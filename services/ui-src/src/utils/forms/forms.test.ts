@@ -20,6 +20,7 @@ import { suppressionText } from "../../constants";
 import { AnyObject, Choice, FormField, ReportFormFieldType } from "types";
 // utils
 import {
+  mockCheckboxField,
   mockDateField,
   mockDrawerFormField,
   mockFormField,
@@ -620,6 +621,11 @@ describe("Test defineProgramName", () => {
 
     test("returns undefined for no fields", () => {
       expect(getFormRequiredText()).toBeUndefined();
+    });
+
+    test("returns undefined for only checkbox fields", () => {
+      const fields = [mockCheckboxField];
+      expect(getFormRequiredText(fields)).toBeUndefined();
     });
   });
 });

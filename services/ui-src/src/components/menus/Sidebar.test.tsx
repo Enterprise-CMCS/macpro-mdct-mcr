@@ -90,6 +90,31 @@ describe("<Sidebar />", () => {
       });
     });
   });
+  describe("Test Sidebar aria-current property", () => {
+    afterEach(() => {
+      window.history.pushState({}, "", "/");
+    });
+
+    test("Link for the current page has aria-current", () => {
+      window.history.pushState({}, "", "/mock/mock-route-1");
+      render(sidebarComponent);
+      const links = screen.getAllByRole("link", { hidden: true });
+      const currentLinks = links.filter((link) =>
+        link.hasAttribute("aria-current")
+      );
+      expect(currentLinks).toHaveLength(1);
+      expect(currentLinks[0]).toHaveTextContent("mock-route-1");
+      expect(currentLinks[0]).toHaveAttribute("aria-current", "true");
+    });
+
+    test("If no link matches the current page, no link has aria-current", () => {
+      render(sidebarComponent);
+      const links = screen.getAllByRole("link", { hidden: true });
+      links.forEach((link) => {
+        expect(link).not.toHaveAttribute("aria-current");
+      });
+    });
+  });
   describe("Test Sidebar isHidden property", () => {
     test("If isHidden is true, Sidebar is invisible", () => {
       render(sidebarComponentHidden);

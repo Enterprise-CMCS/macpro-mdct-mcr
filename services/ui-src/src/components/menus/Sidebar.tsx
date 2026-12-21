@@ -119,6 +119,7 @@ const NavSection = ({ section, level }: NavSectionProps) => {
         <Link
           as={RouterLink}
           to={path}
+          aria-current={pathname === path ? "true" : undefined}
           variant="unstyled"
           sx={sx.navLinkSansChildren}
         >
