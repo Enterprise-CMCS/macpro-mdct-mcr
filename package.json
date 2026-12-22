@@ -72,6 +72,7 @@
     "yargs": "^17.7.2"
   },
   "resolutions": {
+    "@jest/environment-jsdom-abstract/@types/jsdom": "^30.0.0",
     "@jest/reporters/glob": "^14.0.9",
     "@jest/transform/babel-plugin-istanbul": "^8.0.2",
     "@launchdarkly/js-server-sdk-common/semver": "^7.8.6",
@@ -80,6 +81,7 @@
     "babel-plugin-istanbul/test-exclude": "^8.0.0",
     "jest-config/glob": "^14.0.9",
     "jest-runtime/glob": "^14.0.9",
+    "jsdom/parse5": "^8.0.0",
     "picomatch": "^4.0.7",
     "test-exclude/glob": "^14.0.9",
     "test-exclude/minimatch": "^11.0.8"
